@@ -1,0 +1,87 @@
+/* custom.css - Cargar SIEMPRE después de bootstrap.min.css */
+
+:root {
+    /* Tipografía base para todo el texto, botones y tablas de Bootstrap */
+    --bs-body-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;  
+    /* Títulos principales de la landing page y encabezados del panel */
+    h1,h2,h3,h4,.navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            /* Ajuste sutil para títulos más compactos y modernos */
+        }
+
+    /* Números de saldos y métricas siempre alineados */
+    .numero-saldo {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+        }
+
+    /* 1. Redefinimos los colores principales de Bootstrap */
+    --bs-primary: #0F3D5E;
+    --bs-primary-rgb: 15, 61, 94;
+    /* Necesario para opacidades y sombras */   
+    --bs-success: #10B981;
+    --bs-success-rgb: 16, 185, 129; 
+    --bs-warning: #F59E0B;
+    --bs-warning-rgb: 245, 158, 11; 
+    --bs-body-bg: #F8FAFC;
+    --bs-body-color: #1E293B;
+
+
+    /* 2. Ajuste específico para los botones (Bootstrap calcula sus estados hover con variables internas) */
+    .btn-primary {
+        --bs-btn-bg: #0F3D5E;
+        --bs-btn-border-color: #0F3D5E;
+        --bs-btn-hover-bg: #0A2B42;
+        /* Un tono más oscuro al pasar el mouse */
+        --bs-btn-hover-border-color: #0A2B42;
+        --bs-btn-active-bg: #072032;
+    }
+    
+    .btn-success {
+        --bs-btn-bg: #10B981;
+        --bs-btn-border-color: #10B981;
+        --bs-btn-hover-bg: #059669;
+        --bs-btn-hover-border-color: #059669;
+        --bs-btn-color: #FFFFFF;
+    }
+    
+    /*fondo base */
+    .fondo_base {
+        background-color: #FAF9F6;
+    }
+    
+    /* paleta de colores de landing page */
+    .primario{
+        background-color:#14532D;
+    }
+    .secundario{
+        background-color:#22C55E;
+    }
+    .complementario{
+        background-color:#3B82F6
+    }
+    .fondo_base{
+        background-color:#FAF9F6;
+    }
+    .texto{
+        background-color:#1E293B
+    }
+    
+    .fondo_1{
+        /* Aclara la imagen mezclándola con blanco al 60% */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255,0.6)),
+                url('/static/images/image-1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-color:white;
+    }
+    
+    .fondo_2{
+        background-image: url('/static/images/image-1.jpeg');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+    }
+}

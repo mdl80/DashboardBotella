@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retorna - Gestión de Envases Retornables</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+    <link rel="stylesheet" type="text/css" href="/static/css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #0F3D5E;
+            --bs-primary-rgb: 15, 61, 94;
+            --bs-success: #10B981;
+            --bs-success-rgb: 16, 185, 129;
+            --bs-warning: #F59E0B;
+            --bs-warning-rgb: 245, 158, 11;
+            --bs-body-bg: #F8FAFC;
+            --bs-body-color: #1E293B;
+        }
+
+        .navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-link {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 0.9rem;
+        }
+
+        h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-sig-in {
+            --bs-btn-bg: #0F3D5E;
+            --bs-btn-border-color: #0F3D5E;
+            --bs-btn-hover-bg: #0A2B42;
+            --bs-btn-hover-border-color: #0A2B42;
+            --bs-btn-active-bg: #072032;
+            --bs-btn-color: white;
+            background: #0F3D5E;
+            border-color: #0F3D5E;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-sig-in:hover {
+            background: #0A2B42;
+            border-color: #0A2B42;
+            transform: translateY(-2px);
+        }
+
+        .btn-registro {
+            --bs-btn-bg: transparent;
+            --bs-btn-border-color: #0F3D5E;
+            --bs-btn-color: #0F3D5E;
+            background: transparent;
+            border: 2px solid #0F3D5E;
+            color: #0F3D5E;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registro:hover {
+            background: #0F3D5E;
+            color: white;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(15, 61, 94, 0.8), rgba(15, 61, 94, 0.8)),
+                        url('/static/images/slide1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-overlay {
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .section-bg {
+            background-color: #F8FAFC;
+        }
+
+        .card-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .carousel-indicators [data-bs-target] {
+            background-color: #0F3D5E;
+            width: 10px;
+            height: 10px;
+        }
+
+        .footer-bg {
+            background-color: #0F3D5E;
+            color: #fff;
+        }
+
+        .footer-link {
+            color: #A0AEC0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        .primario { background-color:#14532D; }
+        .secundario { background-color:#22C55E; }
+        .complementario { background-color:#3B82F6; }
+        .fondo_base { background-color:#FAF9F6; }
+        .texto { background-color:#1E293B; }
+
+        .fondo_1 {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255,0.6)),
+                        url('/static/images/image-1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-color:white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header/Navegation -->
+    <header class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: white;">
+        <div class="container">
+            <a class="navbar-brand" href="#">Retorna</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#propuesta">Propuesta de valor</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="#" class="btn btn-sig-in">SIG-IN</a>
+                    <a href="#" class="btn btn-registro">Registro</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Opción 1) -->
+    <section id="hero" class="hero-bg">
+        <div class="hero-overlay text-white">
+            <h1 class="display-4 mb-3">Frená el goteo de envases y cerrá la caja de tus camiones sin errores.</h1>
+            <p class="lead mb-4">Retorna conecta el trabajo de tus preventistas con la entrega real en la calle. Controlá cajones, liquidá faltantes en el momento y auditá cada ruta desde tu computadora, sin cambiarle el remito de papel a tus clientes.</p>
+            <div class="d-flex gap-2">
+                <a href="#" class="btn btn-light btn-lg">Solicitar una demo sin cargo</a>
+            </div>
+            <p class="small mt-3 opacity-75">Funciona 100% sin señal en la calle · Implementación rápida.</p>
+        </div>
+    </section>
+
+    <!-- "Cómo funciona" Section (Opción 2) -->
+    <section id="como-funciona" class="py-5 section-bg">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-3">Todo tu reparto sincronizado en 3 pasos</h2>
+                <p class="text-muted max-width-750 mx-auto">Ideal para explicar en tres pasos simples cómo el sistema ordena el día a día entre el depósito, el preventista y el chofer.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Paso 1 -->
+                <div class="col-md-4">
+                    <div class="card-section text-center">
+                        <div class="fs-1 mb-3 text-primary">1</div>
+                        <h3 class="card-title mb-3">Preventa el día anterior</h3>
+                        <p class="card-text">El preventista carga los pedidos y los envases previstos a retirar desde su celular (o importás la hoja de ruta directo desde tu sistema de facturación).</p>
+                    </div>
+                </div>
+                <!-- Paso 2 -->
+                <div class="col-md-4">
+                    <div class="card-section text-center">
+                        <div class="fs-1 mb-3 text-success">2</div>
+                        <h3 class="card-title mb-3">Liquidación en 10 segundos</h3>
+                        <p class="card-text">El chofer entrega la mercadería, confirma los vacíos recibidos y la app calcula al instante si hay faltantes para cobrar en efectivo o sumar a cuenta corriente.</p>
+                    </div>
+                </div>
+                <!-- Paso 3 -->
+                <div class="col-md-4">
+                    <div class="card-section text-center">
+                        <div class="fs-1 mb-3 text-warning">3</div>
+                        <h3 class="card-title mb-3">Cierre exacto</h3>
+                        <p class="card-text">Antes de que el camión entre al galpón, ya sabés cuántos cajones vacíos deben bajar y cuánto dinero extra debe rendir el repartidor por envases cobrados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Propuesta de Valor Section (Opción 3) -->
+    <section id="propuesta" class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6 order-lg-last">
+                    <img src="/static/images/isologo2.png" alt="Retorna" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;">
+                </div>
+                <div class="col-lg-5">
+                    <h2 class="fw-bold mb-3">Orden puertas adentro, sin complicarle la vida a nadie</h2>
+                    <p class="text-muted mb-4">Sabemos cómo funciona la calle: el kiosquero quiere su remito impreso de siempre y el chofer no tiene tiempo para sistemas complejos. Por eso Retorna no obliga a tus clientes a descargar nada ni a cambiar su forma de trabajar. Es una herramienta diseñada exclusivamente para darle visibilidad al depósito, eliminar los papeles tachados con birome y asegurar que cada cajón que sale vuelva en envases o en efectivo.</p>
+                     
+                    <h6 class="fw-semibold mb-3">Reglas flexibles por cliente:</h6>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check2-all text-primary me-2"></i>Configurá canje estricto con cobro automático de faltantes para kioscos, o cuenta corriente en comodato para bares y restaurantes.</li>
+                        <li class="mb-2"><i class="bi bi-check2-all text-primary me-2"></i>Modo Offline real: Si el reparto entra a una zona sin internet, la app guarda cada movimiento y sincroniza apenas recupera señal.</li>
+                        <li class="mb-2"><i class="bi bi-check2-all text-primary me-2"></i>Precios siempre actualizados: Modificá el valor de reposición de botellas o cajones desde el panel web y todos tus camiones cobran el importe exacto al instante.</li>
+                    </ul>
+                     
+                    <a href="#" class="btn btn-primary">Conocer más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-bg py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="fw-bold text-white mb-3">Retorna</h6>
+                    <p class="text-muted small">Gestión inteligente de envases retornables para distribuidoras.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="footer-link small">Contacto: mdl80@gmail.com</a> | 
+                    <span class="text-white small">Un desarrollo de MDL · Desarrollo de Software</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const heroCarousel = new bootstrap.Carousel('#hero-carrousel', {
+                interval: false,
+                touch: false
+            });
+            heroCarousel.cycle();
+            
+            const carrousel = document.querySelector('#carrousel');
+            if (carrousel) {
+                const myCarousel = new bootstrap.Carousel(carrousel, {
+                    interval: 2000,
+                    touch: false
+                });
+                myCarousel.cycle();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
