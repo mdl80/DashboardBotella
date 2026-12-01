@@ -1,16 +1,143 @@
-/* paleta de colores de landing page */
-.primario{
-    color:#14532D;
+:root {
+    /* Tipografía base para todo el texto, botones y tablas de Bootstrap */
+    --bs-body-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* 1. Redefinimos los colores principales de Bootstrap */
+    --bs-primary: #0F3D5E;
+    --bs-primary-rgb: 15, 61, 94;
+    --bs-success: #10B981;
+    --bs-success-rgb: 16, 185, 129;
+    --bs-warning: #F59E0B;
+    --bs-warning-rgb: 245, 158, 11;
+    --bs-body-bg: #F8FAFC;
+    --bs-body-color: #1E293B;
 }
-.secundario{
-    color:#22C55E;
+
+/* Títulos principales de la landing page y encabezados del panel */
+h1,
+h2,
+h3,
+h4,
+.navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
-.complementario{
-    color:#3B82F6
+
+/* Números de saldos y métricas siempre alineados */
+.numero-saldo {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
 }
-.fondo_base{
-    color:#FAF9F6;
+
+/* 2. Ajuste específico para los botones */
+.btn-primary {
+    --bs-btn-bg: #0F3D5E;
+    --bs-btn-border-color: #0F3D5E;
+    --bs-btn-hover-bg: #0A2B42;
+    --bs-btn-hover-border-color: #0A2B42;
+    --bs-btn-active-bg: #072032;
 }
-.texto{
-    color:#1E293B
+
+.btn-success {
+    --bs-btn-bg: #10B981;
+    --bs-btn-border-color: #10B981;
+    --bs-btn-hover-bg: #059669;
+    --bs-btn-hover-border-color: #059669;
+    --bs-btn-color: #FFFFFF;
+}
+
+/* Clases auxiliares de paleta */
+.fondo_base {
+    background-color: #FAF9F6;
+}
+
+.primario {
+    background-color: #14532D;
+}
+
+.secundario {
+    background-color: #22C55E;
+}
+
+.complementario {
+    background-color: #3B82F6;
+}
+
+.texto {
+    background-color: #1E293B;
+}
+
+/* Estilos sutiles para las tarjetas de beneficios */
+.benefit-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(15, 61, 94, 0.08);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 61, 94, 0.08);
+}
+
+.step-badge {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #0F3D5E;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* Personalización del carrusel sobre fondo blanco */
+.carousel-custom-btn {
+    width: 44px;
+    height: 44px;
+    background-color: #0F3D5E;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(15, 61, 94, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carousel-control-prev:hover .carousel-custom-btn,
+.carousel-control-next:hover .carousel-custom-btn {
+    background-color: #10B981;
+    transform: scale(1.08);
+}
+
+#carouselBeneficios .carousel-indicators [data-bs-target] {
+    background-color: #0F3D5E;
+    opacity: 0.25;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 4px;
+}
+
+#carouselBeneficios .carousel-indicators .active {
+    background-color: #10B981;
+    opacity: 1;
+}
+
+.shadow-verde {
+    box-shadow: 0 1rem 3rem rgba(20, 83, 45, 0.603) !important;
+}
+
+.fondo_1 {
+     /* Aclara la imagen mezclándola con blanco al 60% */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+        url('/static/images/image-1.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-color: white;
 }

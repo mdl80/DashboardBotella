@@ -11,6 +11,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'DashboardBotella.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'retorna.settings')
 
 application = get_wsgi_application()
