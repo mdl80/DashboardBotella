@@ -1,0 +1,135 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+{% block title %}Crear Nueva Cuenta — Retorna{% endblock %}
+
+{% block content %}
+
+<section class="py-5 d-flex align-items-center fondo_1" style="min-height: calc(100vh - 100px);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <!-- Tarjeta de Login usando tus clases de index.css -->
+                <div class="card border-0 rounded-4 p-4 p-md-5 bg-white shadow-verde">
+
+                    <!-- Encabezado con Logo y título -->
+                    <div class="text-center mb-4">
+                        <a href="{% url 'home' %}" class="d-inline-block mb-3">
+                            <img src="{% static 'images/isologo3.png' %}" alt="Retorna" height="46">
+                        </a>
+                        <h1 class="h4 text-primary mb-1">Acceso al Panel</h1>
+                        <p class="small text-secondary mb-0">
+                            Ingresá tus credenciales para gestionar tu depósito y rutas.
+                        </p>
+                    </div>
+
+                    <!-- Alerta de errores de autenticación de Django -->
+                    {% if form.errors or messages %}
+                    <div class="alert alert-danger border-0 rounded-3 py-2 px-3 small d-flex align-items-center mb-3"
+                        role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2 fs-6"></i>
+                        <div>
+                            {% if messages %}
+                            {% for message in messages %}{{ message }}{% endfor %}
+                            {% else %}
+                            Usuario o contraseña incorrectos. Verificá tus datos.
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Formulario POST con protección CSRF -->
+                    <form method="post" action="{% url 'login' %}" novalidate>
+                        {% csrf_token %}
+
+                        {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                        {% endif %}
+
+                        <!-- Campo Usuario / Email -->
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label small fw-semibold text-primary">
+                                Usuario o Correo Electrónico
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-secondary">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                <input type="text" name="username" id="id_username"
+                                    class="form-control border-start-0 ps-0"
+                                    placeholder="ej. deposito@distribuidora.com"
+                                    value="{{ form.username.value|default_if_none:'' }}" required autofocus>
+                            </div>
+                        </div>
+
+                        <!-- Campo Contraseña con botón ojito -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label for="id_password" class="form-label small fw-semibold text-primary mb-1">
+                                    Contraseña
+                                </label>
+                                <a href="#" class="small text-decoration-none text-secondary">
+                                    ¿Olvidaste tu clave?
+                                </a>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 text-secondary">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input type="password" name="password" id="id_password"
+                                    class="form-control border-start-0 border-end-0 ps-0" placeholder="••••••••"
+                                    required>
+                                <button class="btn btn-light border border-start-0 text-secondary" type="button"
+                                    id="togglePassword" aria-label="Mostrar contraseña">
+                                    <i class="bi bi-eye" id="toggleIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recordar sesión -->
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" name="remember_me" id="rememberMe">
+                            <label class="form-check-label small text-secondary" for="rememberMe">
+                                Mantener sesión iniciada en este equipo
+                            </label>
+                        </div>
+
+                        <!-- Botón principal usando --bs-primary (#0F3D5E) -->
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg fw-semibold fs-6 py-2">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar al Sistema
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Enlace de retorno a la landing -->
+                    <div class="text-center pt-3 border-top">
+                        <span class="small text-muted">¿Todavía no tenés cuenta?</span>
+                        <a href="{% url 'home' %}#contacto"
+                            class="small fw-semibold text-success text-decoration-none ms-1">
+                            Solicitá una demo
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script>
+    // Script simple para mostrar/ocultar contraseña
+    document.getElementById('togglePassword').addEventListener('click', function () {
+        const passwordInput = document.getElementById('id_password');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        toggleIcon.classList.toggle('bi-eye');
+        toggleIcon.classList.toggle('bi-eye-slash');
+    });
+</script>
+{% endblock %}
